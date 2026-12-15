@@ -1,0 +1,55 @@
+/* Финал: подарок на синем матовом фоне и подтверждение участия на тёмно-синем. */
+
+.gift {
+  background-color: var(--color-gift);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.gift__card {
+  padding: 0.5rem 0;
+  border: 3rem solid transparent;
+  border-image: var(--image-frame-gift) 56 fill stretch;
+  color: var(--color-text);
+}
+
+.gift__lead {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.rsvp {
+  padding-bottom: calc(var(--space-section) + env(safe-area-inset-bottom));
+  background-color: var(--color-navy);
+}
+
+.rsvp__drawing {
+  width: 80%;
+  max-width: 18rem;
+  margin: 2rem auto 0;
+}
+
+.rsvp__deadline {
+  margin-top: 1.5rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-on-dark-muted);
+}
+
+/* Перламутровая полоса-разделитель между подарком и подтверждением участия */
+.rsvp {
+  position: relative;
+}
+
+.rsvp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.6rem;
+  border-block: 1px solid var(--color-edge-light);
+  background: var(--gradient-pearl-divider), var(--image-marble) center / 100% auto;
+  box-shadow: 0 3px 8px var(--color-card-shadow);
+}

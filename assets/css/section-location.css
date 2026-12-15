@@ -1,0 +1,11 @@
+/* Место: светлый лист, название рукописным, рисунок здания, кнопка карты. */
+
+.location__venue {
+  margin-top: 0.25rem;
+}
+
+.location__drawing {
+  width: 100%;
+  max-width: 22rem;
+  margin: 1.75rem auto 0;
+}

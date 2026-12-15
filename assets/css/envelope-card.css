@@ -1,0 +1,123 @@
+/*
+ * Карточка под конвертом: бумага, рамка, цветочные углы и текст приглашения. Общая у экрана и двойника.
+ */
+
+/* ---------- Карточка под конвертом ---------- */
+
+.card-face {
+  overflow: hidden;
+  background: var(--color-card-base) var(--image-card-paper) center / cover;
+}
+
+.card-face__frame {
+  position: absolute;
+  inset: var(--card-frame-inset);
+  background: var(--image-card-frame) center / 100% 100% no-repeat;
+}
+
+/* Цветочные углы: картинки для левой стороны, правые отражены зеркально */
+.card-face__rose {
+  position: absolute;
+  width: var(--card-rose-width);
+  aspect-ratio: var(--card-rose-ratio);
+  background: var(--image-card-rose-top) center / 100% 100% no-repeat;
+}
+
+/* --rose-mirror и --rose-corner-* нужны наезду: цветы растут, не отрываясь от своих углов */
+.card-face__rose--top-left,
+.card-face__rose--bottom-left {
+  --rose-mirror: 1;
+  --rose-corner-x: -50%;
+  left: 0;
+}
+
+.card-face__rose--top-right,
+.card-face__rose--bottom-right {
+  --rose-mirror: -1;
+  --rose-corner-x: 50%;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.card-face__rose--top-left,
+.card-face__rose--top-right {
+  --rose-corner-y: -50%;
+  top: 0;
+}
+
+.card-face__rose--bottom-left,
+.card-face__rose--bottom-right {
+  --rose-corner-y: 50%;
+  bottom: 0;
+  background-image: var(--image-card-rose-bottom);
+}
+
+/* Текст приглашения внутри рамки */
+.card-face__text {
+  position: absolute;
+  inset: var(--card-text-inset);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--color-card-ink);
+}
+
+.card-face__intro,
+.card-face__date {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: min(calc(var(--envelope-width) * 0.043), 2.1dvh);
+  line-height: 1.3;
+}
+
+.card-face__date {
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.card-face__title,
+.card-face__name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.card-face__title {
+  font-size: min(calc(var(--envelope-width) * 0.081), 4.15dvh);
+}
+
+.card-face__name {
+  font-size: min(calc(var(--envelope-width) * 0.124), 6.3dvh);
+}
+
+.card-face__place {
+  font-family: var(--font-body);
+  font-size: min(calc(var(--envelope-width) * 0.032), 1.65dvh);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+/* Длинные подписи не выходят за рамку. Слово переносится по буквам, только если не помещается в строку целиком. */
+.card-face__intro,
+.card-face__title,
+.card-face__name,
+.card-face__date,
+.card-face__place,
+.envelope__hint {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  max-width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.card-face__name {
+  padding: 0 0.1em 0.08em;
+}

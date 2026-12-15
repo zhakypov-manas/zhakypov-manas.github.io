@@ -1,0 +1,73 @@
+/* Транспорт и гостиницы: мраморный фон с белой карточкой и карточки в акантовых рамках. */
+
+.transport {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.transport__card {
+  padding: 2rem 1.25rem 2.25rem;
+  background: var(--color-card);
+  box-shadow: 0 8px 24px var(--color-card-shadow);
+}
+
+.transport__drawing {
+  width: 60%;
+  max-width: 11rem;
+  margin: 0 auto 1rem;
+}
+
+.stay {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.stay__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.hotel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30rem;
+  padding: 5.75rem 25%;
+}
+
+.hotel__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.hotel__content {
+  position: relative;
+  min-width: 0;
+}
+
+.hotel__name {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.hotel__description {
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+}
+
+.hotel__button {
+  min-width: 0;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}

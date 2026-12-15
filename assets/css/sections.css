@@ -1,0 +1,172 @@
+/*
+ * Общие части внутренней страницы: колонка разделов, заголовки, тексты, кнопки, кнопка музыки.
+ * Каждый раздел — в своём файле section-*.css.
+ */
+
+.story {
+  background: var(--gradient-envelope-backdrop);
+}
+
+/* Разделы стоят колонкой той же ширины, что и панель конверта */
+.sheet {
+  position: relative;
+  z-index: 0;
+  max-width: var(--envelope-panel-max-width);
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-gutter);
+  overflow: hidden;
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.sheet--dark {
+  color: var(--color-on-dark);
+}
+
+/* Картинка-фон раздела: лежит под содержимым и грузится лениво */
+.sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sheet__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-title);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.sheet__script {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.sheet__script--large {
+  margin-bottom: 1rem;
+  font-size: var(--font-size-script);
+}
+
+.sheet__caps {
+  margin-top: 0.4rem;
+  font-size: var(--font-size-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sheet__text {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.sheet__text p + p {
+  margin-top: 0.8em;
+}
+
+.sheet__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 11rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.4rem;
+  border: 1px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color var(--duration-hover) ease;
+}
+
+/* Двойная тонкая рамка, как на кнопках ролика */
+.button--outline {
+  background: transparent;
+  color: var(--color-text);
+  outline: 1px solid var(--color-line);
+  outline-offset: 3px;
+}
+
+.button--outline:hover {
+  background-color: var(--color-card);
+}
+
+.button--pill {
+  border-color: var(--color-silver);
+  border-radius: var(--radius-button);
+  background-color: var(--color-pill);
+  color: var(--color-ink);
+}
+
+.button--outline:focus-visible {
+  outline: 3px solid var(--color-plum);
+}
+
+/* Только для экранных читалок */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Фокус после открытия конверта уходит на первый экран программно: контур вокруг всего экрана не нужен */
+.afterglow:focus {
+  outline: none;
+}
+
+/* ---------- Кнопка музыки ---------- */
+
+.music-toggle {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: calc(0.75rem + env(safe-area-inset-right));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-silver);
+  border-radius: 50%;
+  background: var(--color-pill);
+  color: var(--color-plum);
+}
+
+.music-toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.music-toggle.is-playing .music-toggle__slash {
+  display: none;
+}
+
+/* Кольцо фокуса кнопки музыки: светлая внешняя и тёмная внутренняя обводка видны на любом фоне */
+.music-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7);
+}

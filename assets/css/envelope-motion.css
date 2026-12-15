@@ -1,0 +1,236 @@
+/*
+ * Движение экрана с конвертом. Только transform и opacity; моменты и длительности фаз — переменные
+ * в theme.css, проценты внутри @keyframes задают ход каждой фазы.
+ *
+ * envelope.js включает is-opening (не снимается), через data-envelope-opening-milliseconds — is-leaving,
+ * ещё через data-envelope-leaving-milliseconds экран исчезает, а под ним лежит двойник того же кадра.
+ */
+
+/* ---------- Пока конверт закрыт ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-screen:not(.is-opening) .envelope {
+    animation: envelope-enter 900ms ease-out backwards;
+  }
+
+  .envelope-screen:not(.is-opening) .envelope__seal {
+    animation: seal-breathe 2.6s ease-in-out infinite alternate;
+  }
+}
+
+/* ---------- Открытие ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .envelope-screen.is-opening .envelope__flap-group,
+  .envelope-screen.is-opening .envelope__front,
+  .envelope-screen.is-opening .envelope__veil-sheet {
+    will-change: transform;
+  }
+
+  .envelope-screen.is-opening .envelope__hint {
+    animation: fade-out var(--envelope-hint-fade-duration) ease-out both;
+  }
+
+  /* 1. Клапан вместе с печатью уходит вверх за экран */
+  .envelope-screen.is-opening .envelope__flap-group {
+    animation: flap-lift var(--envelope-flap-lift-duration) linear both;
+  }
+
+  /* 2. Тёмный проём под клапаном светлеет, в нём проступает карточка */
+  .envelope-screen.is-opening .envelope__cavity {
+    animation: cavity-clear var(--envelope-cavity-duration) linear both;
+  }
+
+  /* 3. Низ и бока конверта одним куском быстро падают вниз за экран */
+  .envelope-screen.is-opening .envelope__front {
+    animation: front-slide var(--envelope-front-slide-duration) ease-in var(--envelope-front-slide-delay) both;
+  }
+
+  /* Наезд на карточку: рамка растёт из центра, цветы — из своих углов. Бант растит bow-layer.js по той же кривой.
+     Фазы 4–5 ниже — запасной вид: при «живой ленте» бант и кальку рисует canvas */
+  .envelope-screen.is-opening .card-face__frame {
+    animation: frame-approach var(--envelope-approach-duration) cubic-bezier(0.333, 0, 0.667, 1) var(--envelope-approach-delay) both;
+  }
+
+  .envelope-screen.is-opening .card-face__rose {
+    animation: rose-approach var(--envelope-approach-duration) cubic-bezier(0.333, 0, 0.667, 1) var(--envelope-approach-delay) both;
+  }
+
+  /* Часы живой ленты: сама анимация ничего не меняет, по её времени рисуется кадр */
+  .envelope-screen.is-opening .envelope__live-ribbon {
+    animation: ribbon-clock var(--envelope-opening-duration) linear both;
+  }
+
+  /* 4. Бант развязывается: петли сжимаются, узел и хвосты гаснут, ленты расходятся крест-накрест */
+  .envelope-screen.is-opening .envelope__bow-loop {
+    animation: loop-untie var(--envelope-loop-untie-duration) ease-in var(--envelope-loop-untie-delay) both;
+  }
+
+  .envelope-screen.is-opening .envelope__bow-tail,
+  .envelope-screen.is-opening .envelope__bow-knot {
+    animation: fade-out var(--envelope-knot-fade-duration) ease-in var(--envelope-knot-fade-delay) both;
+  }
+
+  .envelope-screen.is-opening .envelope__veil-sheet::before,
+  .envelope-screen.is-opening .envelope__veil-sheet::after {
+    animation: ribbon-cross var(--envelope-ribbon-cross-duration) ease-in-out var(--envelope-ribbon-cross-delay) both;
+  }
+
+  /* 5. Четверти кальки расходятся по диагоналям: из центра растёт ромбовидное окно */
+  .envelope-screen.is-opening .envelope__veil-sheet {
+    animation: veil-part var(--envelope-veil-open-duration) ease-in-out var(--envelope-veil-open-delay) both;
+  }
+
+  /* 6. В пустой рамке проявляется текст приглашения */
+  .envelope-screen.is-opening .card-face__text {
+    animation: text-appear var(--envelope-text-duration) ease-out var(--envelope-text-delay) both;
+  }
+
+  /* Слабое устройство: без ромба и хвостов, калька с лентами просто гаснет */
+  .envelope-screen.is-lite .envelope__bow-tail {
+    display: none;
+  }
+
+  .envelope-screen.is-lite.is-opening .envelope__veil {
+    animation: fade-out var(--envelope-veil-open-duration) ease-in-out var(--envelope-veil-open-delay) both;
+  }
+
+  .envelope-screen.is-lite.is-opening .envelope__veil-sheet {
+    animation: none;
+    will-change: auto;
+  }
+
+  /* Стрелка качается три раза и замирает; ждёт, пока экран с конвертом исчезнет (длительность ухода) */
+  .swipe-hint {
+    transition: opacity var(--swipe-hint-appear-duration) ease-out;
+  }
+
+  .swipe-hint__arrow {
+    animation: swipe-nudge 1400ms ease-in-out var(--envelope-leaving-duration) 3 backwards;
+  }
+}
+
+.envelope-screen.is-opening .envelope-screen__skip {
+  animation: fade-in var(--skip-appear-duration) ease-out var(--skip-appear-delay) backwards;
+}
+
+/* ---------- Конец открытия ---------- */
+
+/* Уход: экран остаётся на месте (под ним двойник), только перестаёт принимать нажатия */
+.envelope-screen.is-leaving {
+  pointer-events: none;
+}
+
+/* Пока экран не скрыт, ссылка под ним недоступна ни пальцем, ни клавиатурой */
+.is-scroll-locked .swipe-hint {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* «Пропустить»: всё сразу встаёт в финальный кадр */
+.envelope-screen.is-skipped * {
+  animation: none !important;
+}
+
+.envelope-screen.is-skipped .envelope__hint,
+.envelope-screen.is-skipped .envelope__cavity,
+.envelope-screen.is-skipped .envelope__front,
+.envelope-screen.is-skipped .envelope__flap-group,
+.envelope-screen.is-skipped .envelope__veil {
+  display: none;
+}
+
+/* Без движения: экран сразу показывает финальный кадр и затухает целиком поверх такого же двойника */
+@media (prefers-reduced-motion: reduce) {
+  .envelope-screen.is-opening .envelope__hint,
+  .envelope-screen.is-opening .envelope__cavity,
+  .envelope-screen.is-opening .envelope__front,
+  .envelope-screen.is-opening .envelope__flap-group,
+  .envelope-screen.is-opening .envelope__veil {
+    display: none;
+  }
+
+  .envelope-screen.is-leaving {
+    opacity: 0;
+    transition: opacity var(--envelope-leaving-duration) linear;
+  }
+}
+
+/* ---------- Кадры ---------- */
+
+@keyframes envelope-enter {
+  from { opacity: 0; }
+}
+
+@keyframes seal-breathe {
+  to { transform: scale(1.04); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+/* 55 % — 1600 мс, 79 % — 2300 мс: печать уходит за верхний край; к концу клапана не видно совсем */
+@keyframes flap-lift {
+  0% { transform: translateY(0); }
+  55% { transform: translateY(-29%); }
+  79% { transform: translateY(-50%); }
+  100% { transform: translateY(-68%); }
+}
+
+@keyframes cavity-clear {
+  0%, 8% { opacity: 1; }
+  50% { opacity: 0.6; }
+  77% { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
+@keyframes front-slide {
+  to { transform: translateY(72%); }
+}
+
+@keyframes frame-approach {
+  from { transform: scale(var(--envelope-approach-scale)); }
+}
+
+@keyframes rose-approach {
+  from {
+    transform:
+      translate(calc((1 - var(--envelope-approach-scale)) * var(--rose-corner-x)), calc((1 - var(--envelope-approach-scale)) * var(--rose-corner-y)))
+      scaleX(var(--rose-mirror))
+      scale(var(--envelope-approach-scale));
+  }
+}
+
+@keyframes ribbon-clock {
+  to { opacity: 1; }
+}
+
+@keyframes loop-untie {
+  60% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--bow-anchor-x) * -1), calc(var(--bow-anchor-y) * -1)) scaleX(var(--bow-mirror)) scale(0.18, 0.4);
+  }
+}
+
+@keyframes ribbon-cross {
+  to { transform: rotate(var(--ribbon-turn)) scaleY(0.55); }
+}
+
+@keyframes veil-part {
+  to { transform: translate(var(--veil-shift-x), var(--veil-shift-y)); }
+}
+
+@keyframes text-appear {
+  from { opacity: 0; }
+}
+
+@keyframes swipe-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}

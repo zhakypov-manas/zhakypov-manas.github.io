@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F1ECEA">
+
+  <!-- Заголовок и описание ниже — заготовка. Настоящие подставляются из assets/js/invitation-data.js,
+       но мессенджеры и поисковики скрипты не запускают: для превью правьте и теги в этом блоке. -->
+  <title>Приглашение</title>
+  <meta name="description" content="Приглашение на семейный праздник">
+
+  <!-- Open Graph / Twitter. Значения-заглушки.
+       og:image и og:url ОБЯЗАТЕЛЬНО абсолютные: https://ваш-домен/путь.
+       Картинка: JPG или PNG 1200×630 (файл assets/img/og-image.jpg положите сами). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Приглашение на Кыз узатуу">
+  <meta property="og:description" content="Приглашение на семейный праздник">
+  <meta property="og:image" content="https://example.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://example.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Приглашение на Кыз узатуу">
+  <meta name="twitter:description" content="Приглашение на семейный праздник">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-image.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/seal.svg">
+  <link rel="stylesheet" href="./assets/css/theme.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/envelope-card.css">
+  <link rel="stylesheet" href="./assets/css/envelope.css">
+  <link rel="stylesheet" href="./assets/css/envelope-bow.css">
+  <link rel="stylesheet" href="./assets/css/envelope-motion.css">
+  <link rel="stylesheet" href="./assets/css/sections.css">
+  <link rel="stylesheet" href="./assets/css/section-countdown.css">
+  <link rel="stylesheet" href="./assets/css/section-medallion.css">
+  <link rel="stylesheet" href="./assets/css/section-location.css">
+  <link rel="stylesheet" href="./assets/css/section-program.css">
+  <link rel="stylesheet" href="./assets/css/section-dress.css">
+  <link rel="stylesheet" href="./assets/css/section-travel.css">
+  <link rel="stylesheet" href="./assets/css/section-closing.css">
+  <!-- Без JavaScript конверт нужно убрать, иначе он закрывает сообщение ниже. Блок стоит после всех стилей и с усиленным селектором: иначе display:flex из envelope.css его перебивает. -->
+  <noscript><style>html .envelope-screen { display: none; }</style></noscript>
+
+  <script defer src="./assets/js/invitation-data.js"></script>
+  <script defer src="./assets/js/constants.js"></script>
+  <script defer src="./assets/js/render.js"></script>
+  <script defer src="./assets/js/countdown.js"></script>
+  <script defer src="./assets/js/reveal.js"></script>
+  <script defer src="./assets/js/scratch-constants.js"></script>
+  <script defer src="./assets/js/scratch.js"></script>
+  <script defer src="./assets/js/envelope.js"></script>
+  <script defer src="./assets/js/ribbon/bow-constants.js"></script>
+  <script defer src="./assets/js/ribbon/choreography-constants.js"></script>
+  <script defer src="./assets/js/ribbon/timeline.js"></script>
+  <script defer src="./assets/js/ribbon/bow-pose.js"></script>
+  <script defer src="./assets/js/ribbon/ribbon-mesh.js"></script>
+  <script defer src="./assets/js/ribbon/veil-mesh.js"></script>
+  <script defer src="./assets/js/ribbon/ribbon-shaders.js"></script>
+  <script defer src="./assets/js/ribbon/veil-shaders.js"></script>
+  <script defer src="./assets/js/ribbon/ribbon-renderer.js"></script>
+  <script defer src="./assets/js/ribbon/bow-layer.js"></script>
+  <script defer src="./assets/js/music.js"></script>
+  <script defer src="./assets/js/rsvp.js"></script>
+  <script defer src="./assets/js/main.js"></script>
+</head>
+<body>
+  <noscript>
+    <p class="noscript-message">Включите JavaScript, чтобы открыть приглашение.</p>
+  </noscript>
+
+  <!-- ===== Экран с конвертом: конверт на всю высоту и ширину телефона, весь экран — одна кнопка =====
+       Слои снизу вверх: карточка, калька с лентами и бантом, тёмный проём, передняя часть конверта, клапан с печатью.
+       Каждый слой отдельный элемент: при открытии он двигается только через transform и opacity.
+       Картинки слоёв заданы переменными --image-* в theme.css, геометрия — переменными --envelope-*. -->
+  <div class="envelope-screen" data-envelope-screen data-envelope-opening-milliseconds="10600" data-envelope-leaving-milliseconds="400">
+    <!-- Фон по бокам панели: виден только на широких экранах -->
+    <div class="envelope-backdrop" aria-hidden="true"></div>
+
+    <button class="envelope" type="button" data-envelope-open data-aria-label-field="envelope.openButtonLabel">
+      <span class="envelope__visual" aria-hidden="true">
+        <!-- Карточка всегда на месте: всё остальное её только открывает -->
+        <span class="card-face">
+          <span class="card-face__frame"></span>
+          <span class="card-face__rose card-face__rose--top-left"></span>
+          <span class="card-face__rose card-face__rose--top-right"></span>
+          <span class="card-face__rose card-face__rose--bottom-left"></span>
+          <span class="card-face__rose card-face__rose--bottom-right"></span>
+          <span class="card-face__text">
+            <span class="card-face__intro" data-field="envelope.cardIntroText"></span>
+            <span class="card-face__title" data-field="event.title"></span>
+            <span class="card-face__name" data-field="bride.firstName"></span>
+            <span class="card-face__date" data-field="event.displayDateText"></span>
+            <span class="card-face__place" data-field="location.venueName"></span>
+          </span>
+        </span>
+
+        <!-- Калька из четырёх четвертей (на каждой — ленты), поверх неё бант по частям -->
+        <span class="envelope__veil">
+          <span class="envelope__veil-quarter envelope__veil-quarter--top-left"><span class="envelope__veil-sheet"></span></span>
+          <span class="envelope__veil-quarter envelope__veil-quarter--top-right"><span class="envelope__veil-sheet"></span></span>
+          <span class="envelope__veil-quarter envelope__veil-quarter--bottom-left"><span class="envelope__veil-sheet"></span></span>
+          <span class="envelope__veil-quarter envelope__veil-quarter--bottom-right"><span class="envelope__veil-sheet"></span></span>
+          <span class="envelope__bow-tail envelope__bow-tail--left"></span>
+          <span class="envelope__bow-tail envelope__bow-tail--right"></span>
+          <span class="envelope__bow-loop envelope__bow-loop--left"></span>
+          <span class="envelope__bow-loop envelope__bow-loop--right"></span>
+          <span class="envelope__bow-knot"></span>
+          <!-- Живая лента (ribbon/bow-layer.js): калька и бант. Пока она работает, картинки выше скрыты -->
+          <canvas class="envelope__live-ribbon" data-envelope-live-ribbon></canvas>
+        </span>
+
+        <!-- Тёмный проём: затемняет карточку и бант там, где клапан уже поднялся -->
+        <span class="envelope__cavity"></span>
+
+        <!-- Передняя часть конверта: карман со швами крест-накрест -->
+        <span class="envelope__front">
+          <span class="envelope__pocket"></span>
+          <span class="envelope__mouth-edge"></span>
+          <span class="envelope__seam-shade"></span>
+          <span class="envelope__seam-light"></span>
+        </span>
+
+        <!-- Клапан и печать едут одним слоем: печать сидит на остром конце клапана -->
+        <span class="envelope__flap-group">
+          <span class="envelope__flap-shadow envelope__flap-shadow--near"></span>
+          <span class="envelope__flap-shadow envelope__flap-shadow--middle"></span>
+          <span class="envelope__flap-shadow envelope__flap-shadow--far"></span>
+          <span class="envelope__flap-shadow envelope__flap-shadow--widest"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__flap-edge"></span>
+          <span class="envelope__seal">
+            <!-- Инициалы — обычный HTML-элемент (render.js прячет и показывает его атрибутом hidden).
+                 Если они заданы, CSS прячет орнамент. -->
+            <span class="seal__initials" data-field="bride.initialsForSeal" hidden></span>
+            <span class="seal__ornament"></span>
+          </span>
+        </span>
+      </span>
+      <span class="envelope__hint" data-field="envelope.hintText"></span>
+    </button>
+
+    <button class="envelope-screen__skip" type="button" data-envelope-skip data-aria-label-field="envelope.skipLabel" aria-label="Пропустить" hidden>
+      <span data-field="envelope.skipLabel"></span>
+    </button>
+  </div>
+
+  <!-- ===== История ===== -->
+  <main class="story" data-story hidden>
+
+    <button class="music-toggle" type="button" data-music-toggle aria-label="Музыка" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path class="music-toggle__note" d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="music-toggle__note" cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle class="music-toggle__note" cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path class="music-toggle__slash" d="M4 4L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Двойник последнего кадра экрана с конвертом: та же бумага, рамка и розы, с проявленным текстом.
+         Когда экран уходит (hidden), гость видит ровно тот же кадр, а не скачок; классы и размеры
+         менять парами с .envelope-screen. Рисунок для экранных читалок скрыт: имена читаются в обложке. -->
+    <div class="afterglow" data-section="cover" tabindex="-1">
+      <h1 class="visually-hidden">
+        <span data-field="event.title"></span>
+        <span data-field="bride.firstName"></span>
+        <span data-field="event.displayDateText"></span>
+        <span data-field="event.displayTimeText"></span>
+      </h1>
+      <div class="envelope-backdrop" aria-hidden="true"></div>
+      <div class="afterglow__panel">
+        <span class="envelope__visual" aria-hidden="true">
+          <span class="card-face">
+            <span class="card-face__frame"></span>
+            <span class="card-face__rose card-face__rose--top-left"></span>
+            <span class="card-face__rose card-face__rose--top-right"></span>
+            <span class="card-face__rose card-face__rose--bottom-left"></span>
+            <span class="card-face__rose card-face__rose--bottom-right"></span>
+            <span class="card-face__text">
+              <span class="card-face__intro" data-field="envelope.cardIntroText"></span>
+              <span class="card-face__title" data-field="event.title"></span>
+              <span class="card-face__name" data-field="bride.firstName"></span>
+              <span class="card-face__date" data-field="event.displayDateText"></span>
+              <span class="card-face__place" data-field="location.venueName"></span>
+            </span>
+          </span>
+        </span>
+
+        <!-- Подсказка листать вниз: якорь на отсчёт. Текст — envelope.swipeHintText -->
+        <a class="swipe-hint" href="#countdown">
+          <svg class="swipe-hint__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="swipe-hint__text" data-field="envelope.swipeHintText"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Отсчёт: матовая панель с фигурной плашкой -->
+    <section class="sheet sheet--dark countdown-panel" id="countdown" data-section="countdown" aria-labelledby="countdown-title">
+      <h2 class="countdown-panel__title" id="countdown-title" data-field="countdown.intro" data-reveal></h2>
+      <div class="countdown" data-countdown role="timer" data-aria-label-field="countdown.intro" data-reveal>
+        <div class="countdown__grid">
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-value="days">0</span>
+            <span class="countdown__label" data-countdown-label="days"></span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-value="hours">0</span>
+            <span class="countdown__label" data-countdown-label="hours"></span>
+          </div>
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-value="minutes">0</span>
+            <span class="countdown__label" data-countdown-label="minutes"></span>
+          </div>
+          <div class="countdown__unit" aria-hidden="true">
+            <span class="countdown__value" data-countdown-value="seconds">0</span>
+            <span class="countdown__label" data-countdown-label="seconds"></span>
+          </div>
+        </div>
+        <p class="countdown__finished" data-countdown-finished data-field="event.finishedText" hidden></p>
+      </div>
+      <p class="countdown-panel__farewell" data-field="countdown.farewell" data-reveal></p>
+    </section>
+
+    <!-- Медальон: фото под стираемым слоем -->
+    <section class="sheet medallion" data-section="medallion" aria-labelledby="medallion-title">
+      <img class="sheet__backdrop" src="./assets/img/shell-pearl.webp" width="750" height="900" loading="lazy" decoding="async" alt="">
+      <h2 class="visually-hidden" id="medallion-title" data-field="medallion.heading"></h2>
+      <div class="medallion__stage" data-reveal>
+        <div class="medallion__oval" data-scratch tabindex="-1">
+          <img class="medallion__photo" data-image-field="images.bridePortrait" width="600" height="800" loading="lazy" decoding="async" alt="" hidden>
+          <canvas class="medallion__cover" data-scratch-cover aria-hidden="true" hidden></canvas>
+        </div>
+        <img class="medallion__frame" src="./assets/img/medallion-frame.webp" width="440" height="580" loading="lazy" decoding="async" alt="">
+      </div>
+      <button class="button button--pill medallion__reveal" type="button" data-scratch-reveal data-field="medallion.revealButtonLabel"></button>
+    </section>
+
+    <!-- Место -->
+    <section class="sheet location" data-section="location" aria-labelledby="location-title">
+      <h2 class="sheet__title" id="location-title" data-field="location.title" data-reveal></h2>
+      <p class="sheet__script location__venue" data-field="location.venueName" data-reveal></p>
+      <p class="sheet__caps" data-field="location.addressLine" data-reveal></p>
+      <div class="sheet__text" data-list="location.paragraphs" data-reveal>
+        <template data-template="paragraph"><p data-field="."></p></template>
+      </div>
+      <img class="location__drawing" data-image-field="images.locationDrawing" width="400" height="230" loading="lazy" decoding="async" alt="" hidden data-reveal>
+      <div class="sheet__actions" data-list="location.mapLinks" data-reveal>
+        <template data-template="map-link"><a class="button button--outline" data-link-field="url" data-field="label"></a></template>
+      </div>
+    </section>
+
+    <!-- Программа дня: тиснёные шторы и шкала -->
+    <section class="sheet program" data-section="program" aria-labelledby="program-title">
+      <img class="program__valance" src="./assets/img/drape-top.webp" width="750" height="300" loading="lazy" decoding="async" alt="">
+      <img class="program__curtain program__curtain--left" src="./assets/img/drape-side.webp" width="190" height="1100" loading="lazy" decoding="async" alt="">
+      <img class="program__curtain program__curtain--right" src="./assets/img/drape-side.webp" width="190" height="1100" loading="lazy" decoding="async" alt="">
+      <h2 class="sheet__script sheet__script--large" id="program-title" data-field="program.title" data-reveal></h2>
+      <p class="program__intro" data-field="program.intro" data-reveal></p>
+      <ol class="timeline" data-list="program.items">
+        <template data-template="program-item">
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__time" data-field="time"></span>
+            <h3 class="timeline__title" data-field="title"></h3>
+            <p class="timeline__description" data-field="description"></p>
+          </li>
+        </template>
+      </ol>
+    </section>
+
+    <!-- Дресс-код: двойная фигурная рамка и сургучная печать -->
+    <section class="sheet dress" data-section="dressCode" aria-labelledby="dress-title">
+      <div class="dress__frame" data-reveal>
+        <h2 class="sheet__title" id="dress-title" data-field="dressCode.title"></h2>
+        <p class="sheet__script" data-field="dressCode.subtitle"></p>
+        <img class="dress__drawing" src="./assets/svg/drawing-outfits.svg" width="240" height="200" loading="lazy" decoding="async" alt="">
+        <div class="sheet__text" data-list="dressCode.paragraphs">
+          <template data-template="paragraph"><p data-field="."></p></template>
+        </div>
+        <span class="dress__seal" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Транспорт -->
+    <section class="sheet transport" data-section="transport" aria-labelledby="transport-title" hidden>
+      <img class="sheet__backdrop" src="./assets/img/marble-floral.webp" width="750" height="1000" loading="lazy" decoding="async" alt="">
+      <div class="transport__card" data-reveal>
+        <img class="transport__drawing" src="./assets/svg/drawing-stamps.svg" width="220" height="180" loading="lazy" decoding="async" alt="">
+        <h2 class="sheet__script sheet__script--large" id="transport-title" data-field="transport.title"></h2>
+        <div class="sheet__text" data-list="transport.paragraphs">
+          <template data-template="paragraph"><p data-field="."></p></template>
+        </div>
+        <div class="sheet__actions">
+          <a class="button button--outline" data-link-field="transport.url" data-field="transport.linkLabel"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Где остановиться: карточки в рамках из акантовых листьев -->
+    <section class="sheet stay" data-section="stay" aria-labelledby="stay-title" hidden>
+      <h2 class="sheet__script sheet__script--large" id="stay-title" data-field="stay.title" data-reveal></h2>
+      <p class="sheet__text" data-field="stay.intro" data-reveal></p>
+      <div class="stay__list" data-list="stay.hotels">
+        <template data-template="hotel">
+          <article class="hotel" data-reveal>
+            <img class="hotel__frame" src="./assets/img/acanthus-frame.webp" width="640" height="900" loading="lazy" decoding="async" alt="">
+            <div class="hotel__content">
+              <h3 class="hotel__name" data-field="name"></h3>
+              <p class="sheet__caps" data-field="period"></p>
+              <p class="sheet__caps" data-field="price"></p>
+              <p class="hotel__description" data-field="description"></p>
+              <a class="button button--outline hotel__button" data-link-field="url" data-field="linkLabel"></a>
+            </div>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <!-- Подарок -->
+    <section class="sheet sheet--dark gift" data-section="gift" aria-labelledby="gift-title">
+      <div class="gift__card" data-reveal>
+        <h2 class="sheet__script sheet__script--large" id="gift-title" data-field="gift.title"></h2>
+        <p class="gift__lead" data-field="gift.lead"></p>
+        <div class="sheet__text" data-list="gift.paragraphs">
+          <template data-template="paragraph"><p data-field="."></p></template>
+        </div>
+        <div class="sheet__actions">
+          <a class="button button--outline" data-link-field="gift.url" data-field="gift.linkLabel"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Подтверждение участия -->
+    <section class="sheet sheet--dark rsvp" data-section="rsvp" aria-labelledby="rsvp-title" hidden>
+      <h2 class="sheet__title" id="rsvp-title" data-field="rsvp.title" data-reveal></h2>
+      <p class="sheet__text" data-field="rsvp.description" data-reveal></p>
+      <img class="rsvp__drawing" src="./assets/svg/drawing-envelope.svg" width="300" height="200" loading="lazy" decoding="async" alt="" data-reveal>
+      <div class="sheet__actions" data-list="rsvp.buttons" data-reveal>
+        <template data-template="rsvp-button"><a class="button button--pill" data-link-field="url" data-field="label"></a></template>
+      </div>
+      <p class="rsvp__deadline" data-field="rsvp.deadlineText" data-reveal></p>
+    </section>
+  </main>
+</body>
+</html>

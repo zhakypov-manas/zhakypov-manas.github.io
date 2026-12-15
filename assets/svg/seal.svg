@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="sealBead" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#EFE6EE"/>
+      <stop offset="1" stop-color="#B9AEC0"/>
+    </radialGradient>
+    <radialGradient id="sealBody" cx="36%" cy="28%" r="88%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.35" stop-color="#F1ECEA"/>
+      <stop offset="0.72" stop-color="#D9CEDC"/>
+      <stop offset="1" stop-color="#A8A3AE"/>
+    </radialGradient>
+    <linearGradient id="sealSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAE0F0" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#D9C3C6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#B8C3D6" stop-opacity="0.5"/>
+    </linearGradient>
+    <circle id="sealBeadShape" r="4.6" fill="url(#sealBead)" stroke="#8F8796" stroke-opacity="0.45" stroke-width="0.5"/>
+  </defs>
+  <g transform="translate(50 50)">
+    <use href="#sealBeadShape" transform="rotate(0) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(22.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(45) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(67.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(90) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(112.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(135) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(157.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(180) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(202.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(225) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(247.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(270) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(292.5) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(315) translate(0 -43)"/>
+    <use href="#sealBeadShape" transform="rotate(337.5) translate(0 -43)"/>
+  </g>
+  <circle cx="50" cy="50" r="37" fill="url(#sealBody)" stroke="#8F8796" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="50" cy="50" r="37" fill="url(#sealSheen)" opacity="0.55"/>
+  <circle cx="50" cy="50" r="31" fill="none" stroke="#A8A3AE" stroke-width="0.9"/>
+  <circle cx="50" cy="50" r="28.6" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.6"/>
+  <g transform="translate(50.6 57.4) scale(1.05)" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 C3 -1.6 9 -1.4 13 -5.2 C17 -9 16 -15.4 10.6 -16.2 C6.2 -16.8 3.6 -12.4 6.4 -9.9 C8.2 -8.4 11 -9.2 10.9 -11.6"/>
+    <path d="M0 0 C3 -1.6 9 -1.4 13 -5.2 C17 -9 16 -15.4 10.6 -16.2 C6.2 -16.8 3.6 -12.4 6.4 -9.9 C8.2 -8.4 11 -9.2 10.9 -11.6" transform="scale(-1 1)"/>
+  </g>
+  <g transform="translate(50 56.6) scale(1.05)" fill="none" stroke="#5A4A52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 C3 -1.6 9 -1.4 13 -5.2 C17 -9 16 -15.4 10.6 -16.2 C6.2 -16.8 3.6 -12.4 6.4 -9.9 C8.2 -8.4 11 -9.2 10.9 -11.6"/>
+    <path d="M0 0 C3 -1.6 9 -1.4 13 -5.2 C17 -9 16 -15.4 10.6 -16.2 C6.2 -16.8 3.6 -12.4 6.4 -9.9 C8.2 -8.4 11 -9.2 10.9 -11.6" transform="scale(-1 1)"/>
+  </g>
+  <ellipse cx="38" cy="30" rx="16" ry="7.5" transform="rotate(-35 38 30)" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>

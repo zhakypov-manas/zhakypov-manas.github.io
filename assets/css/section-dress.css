@@ -1,0 +1,31 @@
+/* Дресс-код: двойная фигурная рамка, рисунок нарядов и сургучная печать в углу. */
+
+.dress {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.dress__frame {
+  position: relative;
+  padding: 0.75rem 0.25rem 2rem;
+  border: 2.75rem solid transparent;
+  border-image: var(--image-frame-dress) 56 stretch;
+}
+
+.dress__drawing {
+  width: 100%;
+  max-width: 13rem;
+  margin: 1.25rem auto 0;
+}
+
+/* Печать конверта в уменьшенном виде: та же картинка и тот же орнамент */
+.dress__seal {
+  position: absolute;
+  right: -2.4rem;
+  bottom: -2.6rem;
+  width: 3.6rem;
+  height: 5rem;
+  background:
+    var(--image-seal-ornament) center / 52% no-repeat,
+    var(--image-seal) center / contain no-repeat;
+}

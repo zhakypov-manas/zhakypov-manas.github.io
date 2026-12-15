@@ -1,0 +1,252 @@
+/*
+ * Тема «Перламутр»: шрифты, палитра, размеры, длительности.
+ * Чтобы сменить стиль, меняется в основном этот файл.
+ */
+
+/* Playfair Display: один файл на начертания 500 и 600 (переменный шрифт) */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Playfair Display Italic: имена и подписи, начертание 400 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/playfair-display-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Raleway: один файл на начертания 400 и 500 */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/raleway-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/raleway-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Marck Script: каллиграфические имена на карточке приглашения */
+@font-face {
+  font-family: 'Marck Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/marck-script-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Marck Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/marck-script-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Палитра. Серебро и пыльная роза — только для линий и украшений: на них текст не пишем. */
+  --color-pearl: #F1ECEA;
+  --color-blush: #D9C3C6;
+  --color-plum: #5A4A52;
+  --color-card: #FBF8F7;
+  --color-silver: #A8A3AE;
+  --color-ink: #3A2E35;
+  --color-paper: #EFEBED;
+  --color-paper-deep: #E6E1E6;
+  --color-panel: #66677D;
+  --color-gift: #686B8C;
+  --color-navy: #2E3F63;
+  --color-card-shadow: rgba(62, 40, 54, 0.22);
+  --color-card-ink: #443F4A;
+
+  /* Цвета текста (контраст не ниже 4.5:1 на своих фонах) */
+  --color-text: #5A4A52;
+  --color-text-muted: #6A5A62;
+  --color-on-dark: #FBF8F7;
+  --color-on-dark-muted: #E2DFEA;
+
+  /* Линии и блики */
+  --color-line: rgba(168, 163, 174, 0.7);
+
+  /* Шрифты */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-script: 'Marck Script', 'Segoe Script', cursive;
+  --font-body: 'Raleway', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Размеры текста */
+  --font-size-body: 1.0625rem;
+  --font-size-eyebrow: 0.75rem;
+  --font-size-script: clamp(2.4rem, 11vw, 3.1rem);
+  --font-size-title: clamp(1.9rem, 7.6vw, 2.5rem);
+
+  /* Отступы и радиусы */
+  --space-section: clamp(3.5rem, 12vw, 5rem);
+  --space-gutter: 1.5rem;
+  --radius-button: 999px;
+  --radius-frame: 14px;
+
+  /* Длительности и кривые. Длительности конверта задаёт envelope.js из constants.js. */
+  --duration-reveal: 900ms;
+  --duration-hover: 200ms;
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --reveal-distance: 22px;
+
+  /*
+   * Картинки конверта и карточки: один файл — одна роль. Любую можно заменить своей фотографией,
+   * положив файл рядом и поменяв путь здесь (размеры, ракурс и свет — в README, раздел «Картинки конверта»).
+   * Сделаны пекарем tools/bake.
+   */
+  --image-envelope-paper: url('../img/paper-emboss.webp');
+  --image-card-paper: url('../img/card-paper.webp');
+  --image-card-frame: url('../img/card-frame.webp');
+  --image-card-rose-top: url('../img/rose-top.webp');
+  --image-card-rose-bottom: url('../img/rose-bottom.webp');
+  --image-card-veil: url('../img/card-veil.webp');
+  --image-seal: url('../img/seal.webp');
+  --image-seal-ornament: url('../img/seal-ornament.webp');
+  --image-bow-loop: url('../img/bow-loop.webp');
+  --image-bow-tail: url('../img/bow-tail.webp');
+  --image-bow-knot: url('../img/bow-knot.webp');
+  --image-ribbon: url('../img/ribbon.webp');
+  --image-marble: url('../img/marble-floral.webp');
+  --gradient-pearl-divider: linear-gradient(105deg, rgba(255, 244, 250, 0.7), rgba(198, 214, 235, 0.35) 28%, rgba(255, 250, 246, 0.75) 47%, rgba(226, 204, 224, 0.4) 68%, rgba(246, 248, 255, 0.7));
+
+  /*
+   * Конверт во весь экран. Длительности открытия и ухода (--envelope-opening-duration,
+   * --envelope-leaving-duration) публикует envelope.js: из data-атрибутов экрана, без них из constants.js.
+   * Все размеры слоёв считаются долями ширины панели --envelope-width.
+   */
+  --envelope-panel-max-width: 30rem;
+  --envelope-width: min(100vw, var(--envelope-panel-max-width));
+
+  /* Клапан: прямой треугольник. shoulder — высота, на которой его стороны выходят к краям экрана,
+     tip — высота острия. Та же линия — кромка кармана: в проём под ней виден бант.
+     seal-center — высота середины печати; острие клапана прячется под ней. */
+  --envelope-flap-shoulder: 38%;
+  --envelope-flap-tip: 61%;
+  --envelope-seal-center: 53%;
+  --envelope-seam-meet: 63%;
+  --envelope-seam-end: 88%;
+  --envelope-seam-shade-width: 7px;
+  --envelope-seam-light-width: 3px;
+  --envelope-flap-edge-width: 6px;
+
+  /* Печать: width — ширина картинки (воск занимает 91% от неё), ratio — отношение ширины картинки к высоте */
+  --envelope-seal-width: calc(var(--envelope-width) * 0.34);
+  --envelope-seal-ratio: 0.72;
+  --envelope-seal-ornament-width: 56%;
+
+  /* Бант и ленты стоят по центру экрана; размеры — доли ширины панели. cross-angle — наклон развязанных лент */
+  --envelope-bow-loop-width: calc(var(--envelope-width) * 0.33);
+  --envelope-bow-tail-width: calc(var(--envelope-width) * 0.36);
+  --envelope-bow-knot-width: calc(var(--envelope-width) * 0.11);
+  --envelope-ribbon-height: calc(var(--envelope-width) * 0.11);
+  --envelope-veil-top: 5%;
+  --envelope-veil-side: 0%;
+  --envelope-ribbon-cross-angle: 8deg;
+
+  /* Карточка: отступы рамки от краёв, место под текст внутри неё, ширина цветочных углов */
+  --card-frame-inset: 12% 13%;
+  --card-text-inset: 24% 20%;
+  --card-rose-width: min(50%, 25dvh);
+  --card-rose-ratio: 0.6364;
+
+  --color-envelope-base: #9D8D9A;
+  --color-card-base: #BEBEC5;
+  --color-edge-light: rgba(255, 244, 248, 0.55);
+  --color-edge-shade: rgba(62, 40, 54, 0.3);
+  --color-flap-shade: rgba(48, 28, 42, 0.24);
+  --color-flap-edge: rgba(255, 246, 250, 0.82);
+  --color-seam-shade: rgba(52, 32, 46, 0.24);
+  --color-seam-light: rgba(255, 248, 252, 0.7);
+  --color-flap-tint: rgba(255, 246, 250, 0.16);
+  --color-pocket-tint: rgba(66, 44, 58, 0.1);
+  --gradient-envelope-cavity: linear-gradient(180deg, rgba(30, 14, 26, 0.78) 0%, rgba(54, 32, 48, 0.62) 100%);
+  --color-pill: rgba(251, 248, 247, 0.93);
+  /* Живая лента: только вид #RRGGBB — эти цвета читает шейдер */
+  --color-ribbon-base: #E6DADD;
+  --color-ribbon-shade: #9C8491;
+  --color-ribbon-light: #FFFAFB;
+  --color-ribbon-shadow: #4A3040;
+  --gradient-envelope-backdrop:
+    radial-gradient(ellipse 90% 48% at 18% 12%, rgba(240, 232, 244, 0.9), transparent 70%),
+    radial-gradient(ellipse 80% 44% at 88% 86%, rgba(214, 190, 196, 0.55), transparent 70%),
+    linear-gradient(160deg, #EBE2EA 0%, #E5DAE1 46%, #E1D4DB 100%);
+  --envelope-pattern-size: 96px;
+
+  /*
+   * Хореография открытия: задержка и длительность фаз от нажатия. Всё должно уложиться в
+   * data-envelope-opening-milliseconds на экране с конвертом (index.html, 10600 мс).
+   * Развязывание банта и калька на canvas — в assets/js/ribbon/choreography-constants.js; фазы банта, лент и
+   * кальки ниже нужны только запасному виду из картинок.
+   */
+  --envelope-hint-fade-duration: 300ms;
+  --envelope-flap-lift-duration: 2900ms;
+  --envelope-cavity-duration: 3000ms;
+  --envelope-front-slide-delay: 2300ms;
+  --envelope-front-slide-duration: 600ms;
+  /* Наезд на карточку с бантом: от --envelope-approach-scale до полного размера (читает и bow-layer.js) */
+  --envelope-approach-delay: 2900ms;
+  --envelope-approach-duration: 1900ms;
+  --envelope-approach-scale: 0.84;
+  --envelope-loop-untie-delay: 5000ms;
+  --envelope-loop-untie-duration: 1000ms;
+  --envelope-knot-fade-delay: 6000ms;
+  --envelope-knot-fade-duration: 400ms;
+  --envelope-ribbon-cross-delay: 5000ms;
+  --envelope-ribbon-cross-duration: 1000ms;
+  --envelope-veil-open-delay: 6700ms;
+  --envelope-veil-open-duration: 2200ms;
+  --envelope-text-delay: 9400ms;
+  --envelope-text-duration: 800ms;
+  --skip-appear-delay: 1000ms;
+  --skip-appear-duration: 400ms;
+  --swipe-hint-appear-duration: 400ms;
+
+  /* Картинки орнамента */
+  --image-ornament-pattern: url('../svg/ornament-pattern.svg');
+
+  /* Внутренняя страница: фигурные рамки и плашка отсчёта */
+  --image-plaque: url('../svg/plaque.svg');
+  --image-frame-dress: url('../svg/frame-dress.svg');
+  --image-frame-gift: url('../svg/frame-gift.svg');
+
+  /* Скретч-слой на фото: цвета читает scratch.js */
+  --color-scratch-light: #DCDADF;
+  --color-scratch-dark: #ABA8B1;
+  --color-scratch-speckle: rgba(255, 255, 255, 0.6);
+  --color-scratch-ink: #453E4C;
+  --duration-scratch-fade: 900ms;
+}

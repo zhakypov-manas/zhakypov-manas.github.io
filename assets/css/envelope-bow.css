@@ -1,0 +1,171 @@
+/*
+ * Калька, ленты и бант: картинки (запасной вид) и холст «живой ленты».
+ */
+
+/* ---------- Калька ---------- */
+
+.envelope__veil {
+  pointer-events: none;
+}
+
+/* Четверть неподвижна и обрезает свой лист; лист размером со всю кальку уедет по диагонали — откроется ромб */
+.envelope__veil-quarter {
+  position: absolute;
+  width: calc(50% - var(--envelope-veil-side));
+  height: calc(50% - var(--envelope-veil-top));
+  overflow: hidden;
+}
+
+.envelope__veil-sheet {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background:
+    linear-gradient(var(--veil-fold-direction), transparent calc(50% - 10px), var(--color-flap-edge) calc(50% - 3px), var(--color-edge-shade) 50%),
+    var(--image-card-veil) center / 100% 100% no-repeat;
+}
+
+.envelope__veil-quarter--top-left,
+.envelope__veil-quarter--bottom-left {
+  left: var(--envelope-veil-side);
+}
+
+.envelope__veil-quarter--top-right,
+.envelope__veil-quarter--bottom-right {
+  right: var(--envelope-veil-side);
+}
+
+.envelope__veil-quarter--top-left,
+.envelope__veil-quarter--top-right {
+  top: var(--envelope-veil-top);
+}
+
+.envelope__veil-quarter--bottom-left,
+.envelope__veil-quarter--bottom-right {
+  bottom: var(--envelope-veil-top);
+}
+
+/* Диагональная кромка каждого листа идёт через центр: уезжая от него, листья открывают ромб.
+   --veil-shift — куда уезжает лист, --veil-fold-direction — сторона светлой кромки сгиба. */
+.envelope__veil-quarter--top-left .envelope__veil-sheet {
+  --veil-shift-x: -50%;
+  --veil-shift-y: -50%;
+  --veil-fold-direction: to bottom right;
+  top: 0;
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.envelope__veil-quarter--top-right .envelope__veil-sheet {
+  --veil-shift-x: 50%;
+  --veil-shift-y: -50%;
+  --veil-fold-direction: to bottom left;
+  top: 0;
+  right: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.envelope__veil-quarter--bottom-left .envelope__veil-sheet {
+  --veil-shift-x: -50%;
+  --veil-shift-y: 50%;
+  --veil-fold-direction: to top right;
+  bottom: 0;
+  left: 0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.envelope__veil-quarter--bottom-right .envelope__veil-sheet {
+  --veil-shift-x: 50%;
+  --veil-shift-y: 50%;
+  --veil-fold-direction: to top left;
+  right: 0;
+  bottom: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Лента и бант ---------- */
+
+/* Две ленты на каждом листе кальки лежат одна на другой и выглядят как одна; развязанные расходятся
+   крест-накрест и уезжают вместе с листьями. */
+.envelope__veil-sheet::before,
+.envelope__veil-sheet::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--envelope-ribbon-height) / 2);
+  left: -2%;
+  width: 104%;
+  height: var(--envelope-ribbon-height);
+  background: var(--image-ribbon) center / 100% 100% no-repeat;
+}
+
+.envelope__veil-sheet::before {
+  --ribbon-turn: var(--envelope-ribbon-cross-angle);
+}
+
+.envelope__veil-sheet::after {
+  --ribbon-turn: calc(var(--envelope-ribbon-cross-angle) * -1);
+}
+
+/* Точка крепления каждой части (её узел на картинке) ставится в центр банта */
+.envelope__bow-tail,
+.envelope__bow-loop,
+.envelope__bow-knot {
+  --bow-anchor-x: 50%;
+  --bow-anchor-y: 50%;
+  --bow-mirror: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: center / 100% 100% no-repeat;
+  transform: translate(calc(var(--bow-anchor-x) * -1), calc(var(--bow-anchor-y) * -1)) scaleX(var(--bow-mirror));
+  transform-origin: var(--bow-anchor-x) var(--bow-anchor-y);
+}
+
+.envelope__bow-tail {
+  --bow-anchor-x: 91%;
+  --bow-anchor-y: 2%;
+  width: var(--envelope-bow-tail-width);
+  aspect-ratio: 370 / 520;
+  background-image: var(--image-bow-tail);
+}
+
+.envelope__bow-loop {
+  --bow-anchor-x: 96%;
+  --bow-anchor-y: 50.5%;
+  width: var(--envelope-bow-loop-width);
+  aspect-ratio: 480 / 360;
+  background-image: var(--image-bow-loop);
+}
+
+.envelope__bow-knot {
+  width: var(--envelope-bow-knot-width);
+  aspect-ratio: 140 / 160;
+  background-image: var(--image-bow-knot);
+}
+
+.envelope__bow-tail--right,
+.envelope__bow-loop--right {
+  --bow-mirror: -1;
+}
+
+/* ---------- Живая лента ---------- */
+
+/* Холст виден только пока работает WebGL; картинки банта, лент и кальки остаются запасным видом */
+.envelope__live-ribbon {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.has-live-ribbon .envelope__live-ribbon {
+  display: block;
+}
+
+.has-live-ribbon .envelope__veil-quarter,
+.has-live-ribbon .envelope__bow-tail,
+.has-live-ribbon .envelope__bow-loop,
+.has-live-ribbon .envelope__bow-knot {
+  display: none;
+}

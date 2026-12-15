@@ -1,0 +1,291 @@
+/*
+ * Экран с конвертом: перламутровый конверт на весь экран телефона. Весь экран — одна кнопка.
+ *
+ * Слои снизу вверх: карточка (бумага, рамка, розы, текст), калька из четырёх четвертей с лентами и бантом, тёмный проём,
+ * передняя часть конверта, клапан с печатью. Картинки слоёв и все размеры — переменные в theme.css.
+ *
+ * Здесь неподвижные слои и двойник последнего кадра (.afterglow); карточка — в envelope-card.css, калька и бант — в envelope-bow.css,
+ * всё движение — в envelope-motion.css.
+ */
+
+.envelope-screen {
+  padding-right: var(--scrollbar-gutter-width, 0px);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  color: var(--color-text);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Фон по бокам панели: на телефоне панель закрывает его целиком. Один и тот же у экрана и у двойника. */
+.envelope-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-envelope-backdrop);
+  pointer-events: none;
+}
+
+.envelope-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--image-ornament-pattern) 0 0 / var(--envelope-pattern-size) var(--envelope-pattern-size);
+}
+
+/* Панель конверта: у экрана это кнопка, у двойника обычный блок. Размеры у них обязаны совпадать. */
+.envelope,
+.afterglow__panel {
+  position: relative;
+  display: block;
+  width: min(100%, var(--envelope-panel-max-width));
+}
+
+.envelope {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope:disabled {
+  cursor: default;
+}
+
+.envelope:focus-visible {
+  outline: none;
+}
+
+/* Кольцо фокуса рисуется поверх всех слоёв конверта: контур самой кнопки перекрыт слоями.
+   Светлая кайма с двух сторон держит контраст и на тёмных, и на светлых участках перламутра. */
+.envelope:focus-visible .envelope__visual::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  border: 3px solid var(--color-plum);
+  border-radius: var(--radius-frame);
+  box-shadow: inset 0 0 0 1px var(--color-card), 0 0 0 1px var(--color-card);
+  pointer-events: none;
+}
+
+.envelope__visual {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.card-face,
+.envelope__veil,
+.envelope__cavity,
+.envelope__front,
+.envelope__pocket,
+.envelope__seam-shade,
+.envelope__seam-light,
+.envelope__flap-group,
+.envelope__flap-shadow,
+.envelope__flap,
+.envelope__mouth-edge,
+.envelope__flap-edge,
+.envelope__mouth-edge {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* ---------- Тёмный проём под клапаном ---------- */
+
+.envelope__cavity {
+  background: var(--gradient-envelope-cavity);
+  pointer-events: none;
+}
+
+/* ---------- Передняя часть конверта ---------- */
+
+.envelope__front {
+  pointer-events: none;
+}
+
+.envelope__pocket,
+.envelope__flap {
+  background: var(--color-envelope-base) var(--image-envelope-paper) center / cover;
+}
+
+.envelope__pocket {
+  clip-path: polygon(0 var(--envelope-flap-shoulder), 50% var(--envelope-flap-tip), 100% var(--envelope-flap-shoulder), 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 100vmax var(--color-pocket-tint);
+}
+
+/* Швы крест-накрест: тень под линией складки и светлое ребро над ней */
+.envelope__seam-shade {
+  background: var(--color-seam-shade);
+  clip-path: polygon(0 var(--envelope-seam-end), 50% var(--envelope-seam-meet), 100% var(--envelope-seam-end), 100% calc(var(--envelope-seam-end) + var(--envelope-seam-shade-width)), 50% calc(var(--envelope-seam-meet) + var(--envelope-seam-shade-width)), 0 calc(var(--envelope-seam-end) + var(--envelope-seam-shade-width)));
+}
+
+.envelope__seam-light {
+  background: var(--color-seam-light);
+  clip-path: polygon(0 var(--envelope-seam-end), 50% var(--envelope-seam-meet), 100% var(--envelope-seam-end), 100% calc(var(--envelope-seam-end) - var(--envelope-seam-light-width)), 50% calc(var(--envelope-seam-meet) - var(--envelope-seam-light-width)), 0 calc(var(--envelope-seam-end) - var(--envelope-seam-light-width)));
+}
+
+/* ---------- Клапан и печать ---------- */
+
+.envelope__flap {
+  clip-path: polygon(0 0, 100% 0, 100% var(--envelope-flap-shoulder), 50% var(--envelope-flap-tip), 0 var(--envelope-flap-shoulder));
+  box-shadow: inset 0 0 0 100vmax var(--color-flap-tint);
+}
+
+/* Мягкая тень под клапаном: четыре наложенные полосы разной ширины вдоль его краёв */
+.envelope__flap-shadow {
+  background: var(--color-flap-shade);
+  clip-path: polygon(0 var(--envelope-flap-shoulder), 50% var(--envelope-flap-tip), 100% var(--envelope-flap-shoulder), 100% calc(var(--envelope-flap-shoulder) + var(--flap-shadow-size)), 50% calc(var(--envelope-flap-tip) + var(--flap-shadow-size)), 0 calc(var(--envelope-flap-shoulder) + var(--flap-shadow-size)));
+}
+
+.envelope__flap-shadow--near {
+  --flap-shadow-size: 3px;
+}
+
+.envelope__flap-shadow--middle {
+  --flap-shadow-size: 8px;
+}
+
+.envelope__flap-shadow--far {
+  --flap-shadow-size: 16px;
+}
+
+.envelope__flap-shadow--widest {
+  --flap-shadow-size: 40px;
+}
+
+/* Светлое ребро сгиба: у клапана и у кромки кармана, которая открывается под ним */
+.envelope__flap-edge,
+.envelope__mouth-edge {
+  background: var(--color-edge-light);
+  clip-path: polygon(0 var(--envelope-flap-shoulder), 50% var(--envelope-flap-tip), 100% var(--envelope-flap-shoulder), 100% calc(var(--envelope-flap-shoulder) - var(--envelope-flap-edge-width)), 50% calc(var(--envelope-flap-tip) - var(--envelope-flap-edge-width)), 0 calc(var(--envelope-flap-shoulder) - var(--envelope-flap-edge-width)));
+}
+
+.envelope__seal {
+  position: absolute;
+  left: calc(50% - var(--envelope-seal-width) / 2);
+  top: calc(var(--envelope-seal-center) - var(--envelope-seal-width) / var(--envelope-seal-ratio) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--envelope-seal-width);
+  aspect-ratio: var(--envelope-seal-ratio);
+  background: var(--image-seal) center / 100% 100% no-repeat;
+}
+
+.seal__ornament {
+  width: var(--envelope-seal-ornament-width);
+  aspect-ratio: 240 / 360;
+  background: var(--image-seal-ornament) center / contain no-repeat;
+}
+
+/* Инициалы вместо орнамента: оттиск в воске */
+.seal__initials {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: calc(var(--envelope-seal-width) * 0.34);
+  line-height: 1;
+  color: var(--color-ink);
+  text-shadow: 0 1px 1px var(--color-edge-light), 0 -1px 1px var(--color-edge-shade);
+}
+
+.seal__initials:not([hidden]) + .seal__ornament {
+  display: none;
+}
+
+/* ---------- Подсказка и кнопка «Пропустить» ---------- */
+
+/* Плотная плашка держит контраст поверх пёстрого тиснения */
+.envelope__hint,
+.envelope-screen__skip,
+.swipe-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100% - 3rem);
+  margin: 0 auto;
+  border: 1px solid var(--color-silver);
+  border-radius: var(--radius-button);
+  background-color: var(--color-pill);
+  color: var(--color-ink);
+}
+
+.envelope__hint {
+  padding: 0.45rem 1.2rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.envelope-screen__skip {
+  z-index: 1;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.envelope-screen__skip:focus-visible {
+  outline: 3px solid var(--color-plum);
+  outline-offset: 3px;
+}
+
+/* ---------- Двойник последнего кадра и подсказка «Листайте вверх» ---------- */
+
+/* Первый экран истории. Должен совпадать с последним кадром .envelope-screen: тот же фон, панель, слои и размеры */
+.afterglow {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--color-text);
+  text-align: center;
+  overflow: hidden;
+}
+
+.afterglow__panel {
+  align-self: stretch;
+}
+
+.swipe-hint {
+  bottom: calc(0.8rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 1.2rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.swipe-hint__arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Широкий экран: конверт — портретная панель по центру, по бокам фон */
+@media (min-width: 37.5rem) {
+  .envelope,
+  .afterglow__panel {
+    border-inline: 1px solid var(--color-line);
+  }
+}

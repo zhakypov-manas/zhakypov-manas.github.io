@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="portraitSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1ECEA"/>
+      <stop offset="0.45" stop-color="#EAE0F0"/>
+      <stop offset="1" stop-color="#D9C3C6"/>
+    </linearGradient>
+    <linearGradient id="portraitDress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A6870"/>
+      <stop offset="1" stop-color="#5A4A52"/>
+    </linearGradient>
+    <linearGradient id="portraitSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CBAFB4"/>
+      <stop offset="1" stop-color="#B99AA0"/>
+    </linearGradient>
+    <linearGradient id="portraitCrown" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6A5860"/>
+      <stop offset="0.5" stop-color="#85737B"/>
+      <stop offset="1" stop-color="#5A4A52"/>
+    </linearGradient>
+    <linearGradient id="portraitSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7F4F6"/>
+      <stop offset="0.5" stop-color="#C9C3CF"/>
+      <stop offset="1" stop-color="#A8A3AE"/>
+    </linearGradient>
+    <radialGradient id="portraitPearl" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#EDE4EE"/>
+      <stop offset="1" stop-color="#B9AEC0"/>
+    </radialGradient>
+    <radialGradient id="portraitGlow" cx="50%" cy="44%" r="55%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="portraitCone">
+      <path d="M312 512 C314 402 360 272 392 178 L408 178 C440 272 486 402 488 512 Z"/>
+    </clipPath>
+    <circle id="portraitBead" r="7" fill="url(#portraitPearl)" stroke="#8F8796" stroke-opacity="0.4" stroke-width="1"/>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#portraitSky)"/>
+  <rect width="800" height="1000" fill="url(#portraitGlow)"/>
+
+  <g fill="none" stroke="#A8A3AE">
+    <circle cx="400" cy="450" r="310" stroke-width="1.4" stroke-opacity="0.55"/>
+    <circle cx="400" cy="450" r="344" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <circle cx="400" cy="450" r="274" stroke-width="1" stroke-opacity="0.3"/>
+  </g>
+  <g fill="url(#portraitPearl)" stroke="#8F8796" stroke-opacity="0.35">
+    <circle cx="118" cy="214" r="9"/><circle cx="92" cy="262" r="6"/><circle cx="70" cy="300" r="4"/>
+    <circle cx="682" cy="214" r="9"/><circle cx="708" cy="262" r="6"/><circle cx="730" cy="300" r="4"/>
+  </g>
+
+  <path d="M318 520 C268 620 244 740 218 900 L214 1000 L350 1000 L340 770 Z" fill="#F1ECEA" fill-opacity="0.78"/>
+  <path d="M482 520 C532 620 556 740 582 900 L586 1000 L450 1000 L460 770 Z" fill="#F1ECEA" fill-opacity="0.78"/>
+  <g fill="none" stroke="#A8A3AE" stroke-opacity="0.55" stroke-width="1.4">
+    <path d="M318 520 C268 620 244 740 218 900"/>
+    <path d="M482 520 C532 620 556 740 582 900"/>
+  </g>
+
+  <path d="M110 1000 C124 846 244 774 336 748 L464 748 C556 774 676 846 690 1000 Z" fill="url(#portraitDress)"/>
+  <path d="M336 748 Q400 836 464 748" fill="none" stroke="url(#portraitSilver)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M312 764 Q400 868 488 764" fill="none" stroke="#C9C3CF" stroke-width="1.6" stroke-opacity="0.8"/>
+  <g>
+    <use href="#portraitBead" transform="translate(344 760)"/>
+    <use href="#portraitBead" transform="translate(358 790)"/>
+    <use href="#portraitBead" transform="translate(378 812)"/>
+    <use href="#portraitBead" transform="translate(400 820)"/>
+    <use href="#portraitBead" transform="translate(422 812)"/>
+    <use href="#portraitBead" transform="translate(442 790)"/>
+    <use href="#portraitBead" transform="translate(456 760)"/>
+  </g>
+  <g fill="none" stroke="#C9C3CF" stroke-opacity="0.5" stroke-width="1.4">
+    <path d="M170 960 Q400 900 630 960"/>
+    <path d="M150 990 Q400 922 650 990"/>
+  </g>
+
+  <path d="M366 640 L366 756 Q400 790 434 756 L434 640 Z" fill="url(#portraitSkin)"/>
+  <ellipse cx="400" cy="580" rx="80" ry="102" fill="url(#portraitSkin)"/>
+  <ellipse cx="374" cy="560" rx="26" ry="58" fill="#F1ECEA" fill-opacity="0.22"/>
+
+  <path d="M312 512 C314 402 360 272 392 178 L408 178 C440 272 486 402 488 512 Z" fill="url(#portraitCrown)"/>
+  <g clip-path="url(#portraitCone)">
+    <rect x="300" y="452" width="200" height="22" fill="url(#portraitSilver)" fill-opacity="0.9"/>
+    <rect x="300" y="384" width="200" height="9" fill="url(#portraitSilver)" fill-opacity="0.9"/>
+    <rect x="300" y="318" width="200" height="8" fill="url(#portraitSilver)" fill-opacity="0.9"/>
+    <rect x="300" y="256" width="200" height="7" fill="url(#portraitSilver)" fill-opacity="0.9"/>
+    <path d="M400 178 L400 512" stroke="#C9C3CF" stroke-width="1.6" stroke-opacity="0.5"/>
+    <path d="M360 512 L400 440 L440 512" fill="none" stroke="#C9C3CF" stroke-opacity="0.5" stroke-width="1.6"/>
+    <path d="M312 512 C314 402 360 272 392 178" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="12"/>
+  </g>
+  <g fill="url(#portraitPearl)">
+    <circle cx="400" cy="420" r="6"/><circle cx="400" cy="352" r="5"/><circle cx="400" cy="290" r="4"/><circle cx="400" cy="226" r="3.5"/>
+  </g>
+  <path d="M312 512 C314 402 360 272 392 178 L408 178 C440 272 486 402 488 512" fill="none" stroke="url(#portraitSilver)" stroke-width="3"/>
+
+  <rect x="296" y="488" width="208" height="34" rx="17" fill="url(#portraitSilver)"/>
+  <g>
+    <use href="#portraitBead" transform="translate(334 505)"/>
+    <use href="#portraitBead" transform="translate(367 505) scale(0.85)"/>
+    <use href="#portraitBead" transform="translate(400 505) scale(1.3)"/>
+    <use href="#portraitBead" transform="translate(433 505) scale(0.85)"/>
+    <use href="#portraitBead" transform="translate(466 505)"/>
+  </g>
+
+  <circle cx="400" cy="168" r="15" fill="url(#portraitSilver)"/>
+  <g fill="none" stroke="#A8A3AE" stroke-width="3" stroke-linecap="round" opacity="0.95">
+    <path d="M400 154 C400 118 396 98 388 78"/>
+    <path d="M400 154 C402 116 410 94 424 76"/>
+    <path d="M400 154 C396 120 380 104 362 94"/>
+    <path d="M400 154 C406 120 424 106 444 98"/>
+    <path d="M400 154 C400 124 400 102 400 70"/>
+  </g>
+
+  <g stroke="#A8A3AE" stroke-width="1.6" fill="none">
+    <path d="M302 522 V650"/>
+    <path d="M498 522 V650"/>
+  </g>
+  <g>
+    <use href="#portraitBead" transform="translate(302 542)"/>
+    <use href="#portraitBead" transform="translate(302 570)"/>
+    <use href="#portraitBead" transform="translate(302 598)"/>
+    <use href="#portraitBead" transform="translate(302 626)"/>
+    <use href="#portraitBead" transform="translate(498 542)"/>
+    <use href="#portraitBead" transform="translate(498 570)"/>
+    <use href="#portraitBead" transform="translate(498 598)"/>
+    <use href="#portraitBead" transform="translate(498 626)"/>
+  </g>
+  <path d="M302 640 C290 658 294 676 302 684 C310 676 314 658 302 640Z" fill="url(#portraitSilver)"/>
+  <path d="M498 640 C486 658 490 676 498 684 C506 676 510 658 498 640Z" fill="url(#portraitSilver)"/>
+</svg>
